@@ -51,5 +51,6 @@ def run(
                 for p in procedimentos_extraidos
             ],
             "ocr_text_length": ocr_text_length,
+            "ocr_text": ocr_text,
         }
     return result
