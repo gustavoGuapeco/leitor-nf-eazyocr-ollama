@@ -4,15 +4,11 @@ Usado apenas quando keyword e fuzzy falham.
 """
 from __future__ import annotations
 
-import os
 import re
 
 import httpx
 
-# Configurável por env
-OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
-OLLAMA_TIMEOUT = float(os.environ.get("OLLAMA_TIMEOUT", "30.0"))
+from config.settings import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT
 
 SYSTEM_PROMPT = "You determine if two veterinary procedures represent the same category. Answer only YES or NO."
 

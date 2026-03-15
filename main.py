@@ -5,12 +5,12 @@ GET /health: status e serviços (ocr, ollama).
 """
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 
 from analysis import invoice_analyzer
+from config.settings import OLLAMA_BASE_URL
 
 app = FastAPI(
     title="API Análise NF Veterinária",
@@ -86,10 +86,9 @@ def health():
 
     # Ollama: request HTTP
     try:
-        base = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
         import httpx
         with httpx.Client(timeout=5.0) as client:
-            r = client.get(f"{base.rstrip('/')}/api/tags")
+            r = client.get(f"{OLLAMA_BASE_URL.rstrip('/')}/api/tags")
         if r.status_code == 200:
             services["ollama"] = "reachable"
         else:

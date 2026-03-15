@@ -1,0 +1,23 @@
+# Para mudar de ambiente, altere env_file para .env.dev ou .env.prod
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.local
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+  # Ollama sobe junto (local e AWS). API usa OLLAMA_BASE_URL=http://ollama:11434
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

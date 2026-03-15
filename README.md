@@ -34,6 +34,22 @@ Se preferir usar o comando `uvicorn` direto, adicione ao PATH a pasta dos script
 - Documentação interativa: http://localhost:8000/docs  
 - Health check: http://localhost:8000/health  
 
+## Executando com Docker
+
+Pré-requisito: [Docker](https://docs.docker.com/get-docker/) e [Docker Compose](https://docs.docker.com/compose/install/) instalados.
+
+1. Copie `.env.example` para `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. O `.env.example` já deixa `OLLAMA_BASE_URL=http://ollama:11434` — padrão para rodar API e Ollama no Compose (local e AWS). Para usar Ollama instalado na máquina em vez do container, use `OLLAMA_BASE_URL=http://host.docker.internal:11434` no `.env.local`.
+3. No `docker-compose.yml`, o serviço da API está com `env_file: .env.local`. Para outro ambiente, altere para `.env.dev` ou `.env.prod`.
+4. Suba os containers (API e Ollama sobem juntos):
+   ```bash
+   docker compose up --build
+   ```
+5. API disponível em: **http://localhost:8000**. Na primeira vez, baixe o modelo no Ollama: `docker compose exec ollama ollama pull llama3.2` (ou o modelo definido em `OLLAMA_MODEL`).
+
 ## Endpoints
 
 ### POST /analisar
@@ -99,11 +115,15 @@ curl -X POST "http://localhost:8000/analisar?debug=false" \
 
 ## Variáveis de ambiente
 
+As variáveis são lidas centralmente em `config/settings.py`. Use `.env.local`, `.env.dev` ou `.env.prod` conforme o ambiente (veja `.env.example`).
+
 | Variável         | Padrão                    | Descrição        |
 |------------------|---------------------------|------------------|
+| APP_ENV          | local                     | Ambiente: `local`, `dev` ou `prod` (logs, debug, etc.) |
+| LOG_LEVEL        | INFO                      | Nível de log (ex.: DEBUG, INFO) |
 | OLLAMA_BASE_URL  | http://localhost:11434    | URL base do Ollama |
 | OLLAMA_MODEL     | llama3.2                  | Modelo usado para matching semântico |
-| OLLAMA_TIMEOUT   | 30.0                      | Timeout em segundos para chamadas ao Ollama |
+| OLLAMA_TIMEOUT   | 30                        | Timeout em segundos para chamadas ao Ollama |
 
 ## Estrutura do projeto
 
@@ -116,7 +136,8 @@ leitor-nf-eazyocr+ollama/
 │   ├── llm_service.py      # Interface Ollama (YES/NO)
 │   └── invoice_analyzer.py # Orquestrador do pipeline
 ├── config/
-│   └── procedure_keywords.py  # Keywords por categoria (Consultas, Vacinas, Exames, etc.)
+│   ├── settings.py           # Variáveis de ambiente (APP_ENV, LOG_LEVEL, OLLAMA_*)
+│   └── procedure_keywords.py # Keywords por categoria (Consultas, Vacinas, Exames, etc.)
 ├── main.py                 # FastAPI: POST /analisar, GET /health
 ├── requirements.txt
 └── tests/

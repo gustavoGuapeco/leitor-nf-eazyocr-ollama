@@ -22,6 +22,8 @@ build/
 # Ambiente
 .env
 .env.local
+.env.dev
+.env.prod
 *.local
 
 # EasyOCR / modelos (evitar commitar modelos baixados)
