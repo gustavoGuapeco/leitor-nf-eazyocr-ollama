@@ -1,0 +1,11 @@
+# API Análise de Notas Fiscais Veterinárias
+fastapi>=0.109,<0.110
+uvicorn[standard]>=0.27,<0.28
+python-multipart>=0.0.6
+easyocr>=1.7,<2.0
+PyMuPDF>=1.23,<2.0
+Pillow>=10.0,<11.0
+# Sem limite superior: no Python 3.13 use numpy 2.x (wheels); em versões antigas pip escolhe 1.x se necessário
+numpy>=1.24
+httpx>=0.26,<0.28
+rapidfuzz>=3.0,<4.0

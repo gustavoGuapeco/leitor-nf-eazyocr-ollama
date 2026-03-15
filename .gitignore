@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ambiente
+.env
+.env.local
+*.local
+
+# EasyOCR / modelos (evitar commitar modelos baixados)
+.easyocr/
+
+# Amostras de notas (opcional: descomente se não quiser subir PDFs reais)
+# tests/sample_invoices/*.pdf
+# tests/sample_invoices/*.jpg
+# tests/sample_invoices/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs e temporários
+*.log
+*.tmp
+.cache/
